@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      imagePullSecrets:
+        - name: registry-key
+      containers:
+      - name: api
+        image: registry.gaumeodathanh.me/nodejs-backend-prod:main-7e083b2
+        env:
+          - name: MYSQL_CONNECTION_STRING
+            valueFrom:
+              secretKeyRef:
+                name: api-secret
+                key: MYSQL_CONNECTION_STRING
+        resources:
+          limits:
+            memory: "256Mi"
+            cpu: "1"
+          requests:
+            memory: "128Mi"
+            cpu: "0.2"

@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+namespace: prod-env
+
+namePrefix: prod-
+
+labels:
+  - pairs:
+      environment: prod
+
+patches:
+  - path: ingress-patch.yaml
+  - path: api-patch.yaml
+  
+secretGenerator:
+  - name: api-secret
+    envs:
+      - api.env
+  - name: db-secret
+    envs:
+      - db.env
